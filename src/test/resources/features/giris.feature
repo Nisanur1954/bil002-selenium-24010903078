@@ -31,10 +31,12 @@
   Senaryo: Başarılı oturum kapatma
     Diyelim ki kullanıcı giriş sayfasındadır
     Ve kullanıcı "tomsmith" kullanıcı adı ve "SuperSecretPassword!" şifresi ile giriş yaparsa
+    O zaman kullanıcı güvenli sayfaya yönlendirilmelidir
+    Ve "You logged into a secure area!" başarı mesajını görmelidir
     Eğer ki kullanıcı oturumunu kapatırsa
     O zaman kullanıcı giriş sayfasında kalmalıdır
     Ve "You logged out of the secure area!" başarı mesajını görmelidir
-
+    
   @UI08 @negatif
   Senaryo: Yetkisiz güvenli sayfa erişimi
     Diyelim ki kullanıcı oturum açmamıştır

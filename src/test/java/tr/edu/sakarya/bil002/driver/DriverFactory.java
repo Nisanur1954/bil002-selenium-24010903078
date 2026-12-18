@@ -3,6 +3,8 @@ package tr.edu.sakarya.bil002.driver;
 import org.openqa.selenium.WebDriver;
 import org.openqa.selenium.chrome.ChromeDriver;
 import org.openqa.selenium.chrome.ChromeOptions;
+import org.openqa.selenium.edge.EdgeDriver;
+import org.openqa.selenium.edge.EdgeOptions;
 
 import java.time.Duration;
 
@@ -17,23 +19,63 @@ public final class DriverFactory {
     public static void initializeDriver() {
 
         if (DRIVER.get() != null) {
-            throw new IllegalStateException("WebDriver zaten baslatilmis.");
+            return;
         }
 
-        ChromeOptions options = new ChromeOptions();
+        String browser = System.getProperty(
+                "browser", "edge"
+        ).trim().toLowerCase(java.util.Locale.ROOT);
 
         boolean headless = Boolean.parseBoolean(
                 System.getProperty("headless", "false")
         );
 
-        if (headless) {
-            options.addArguments("--headless=new");
+        WebDriver driver;
+
+        switch (browser) {
+
+            case "chrome":
+
+                ChromeOptions chromeOptions =
+                        new ChromeOptions();
+
+                chromeOptions.addArguments(
+                        "--window-size=1920,1080",
+                        "--disable-notifications"
+                );
+
+                if (headless) {
+                    chromeOptions.addArguments("--headless=new");
+                }
+
+                driver = new ChromeDriver(chromeOptions);
+
+                break;
+
+            case "edge":
+
+                EdgeOptions edgeOptions =
+                        new EdgeOptions();
+
+                edgeOptions.addArguments(
+                        "--window-size=1920,1080",
+                        "--disable-notifications"
+                );
+
+                if (headless) {
+                    edgeOptions.addArguments("--headless=new");
+                }
+
+                driver = new EdgeDriver(edgeOptions);
+
+                break;
+
+            default:
+
+                throw new IllegalArgumentException(
+                        "Desteklenmeyen tarayici: " + browser
+                );
         }
-
-        options.addArguments("--window-size=1920,1080");
-        options.addArguments("--disable-notifications");
-
-        WebDriver driver = new ChromeDriver(options);
 
         DRIVER.set(driver);
 
@@ -52,13 +94,17 @@ public final class DriverFactory {
         WebDriver driver = DRIVER.get();
 
         if (driver == null) {
-            throw new IllegalStateException("WebDriver baslatilmamis.");
+
+            throw new IllegalStateException(
+                    "WebDriver henuz baslatilmadi."
+            );
         }
 
         return driver;
     }
 
     public static boolean hasDriver() {
+
         return DRIVER.get() != null;
     }
 
@@ -66,12 +112,16 @@ public final class DriverFactory {
 
         WebDriver driver = DRIVER.get();
 
-        try {
-            if (driver != null) {
+        if (driver != null) {
+
+            try {
+
                 driver.quit();
+
+            } finally {
+
+                DRIVER.remove();
             }
-        } finally {
-            DRIVER.remove();
         }
     }
 }

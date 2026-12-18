@@ -1,0 +1,43 @@
+name: BIL002 Selenium CI Pipeline
+
+on:
+  push:
+    branches: [main, develop]
+  pull_request:
+    branches: [main, develop]
+  workflow_dispatch:
+
+jobs:
+  selenium-tests:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Java 17 kurulumu
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+          cache: maven
+
+      - name: Chrome surum kontrolu
+        run: google-chrome --version
+
+      - name: Selenium Cucumber testleri
+        run: mvn -B clean test -Dbrowser=chrome -Dheadless=true
+
+      - name: Test raporlarini yukle
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: cucumber-test-reports
+          path: |
+            target/cucumber.html
+            target/cucumber.json
+            target/cucumber.xml
+            target/surefire-reports/
+            target/screenshots/
+          if-no-files-found: warn

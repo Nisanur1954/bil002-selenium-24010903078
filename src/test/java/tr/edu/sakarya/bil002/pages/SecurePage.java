@@ -2,6 +2,7 @@ package tr.edu.sakarya.bil002.pages;
 
 import org.openqa.selenium.By;
 import org.openqa.selenium.WebDriver;
+import org.openqa.selenium.Keys;
 
 public class SecurePage extends BasePage {
 
@@ -33,11 +34,14 @@ public class SecurePage extends BasePage {
 
     public boolean isSecurePage() {
 
-        return waitForUrlContains("/secure")
-                && waitForVisible(logoutButton).isDisplayed();
+        waitForUrlContains("/secure");
+        waitForVisible(logoutButton);
+
+        return true;
     }
 
     public void logout() {
-        click(logoutButton);
-    }
+
+        waitForClickable(logoutButton)
+                .sendKeys(Keys.ENTER);
 }

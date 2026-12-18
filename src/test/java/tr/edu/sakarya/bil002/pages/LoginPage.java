@@ -30,10 +30,11 @@ public class LoginPage extends BasePage {
     public void login(String username, String password) {
 
         type(usernameInput, username);
-
         type(passwordInput, password);
 
         click(loginButton);
+
+        waitForVisible(flashMessage);
     }
 
     public String getFlashMessage() {
@@ -49,7 +50,9 @@ public class LoginPage extends BasePage {
 
     public boolean isLoginPage() {
 
-        return waitForUrlContains("/login")
-                && waitForVisible(usernameInput).isDisplayed();
+        waitForUrlContains("/login");
+        waitForVisible(usernameInput);
+
+        return true;
     }
 }

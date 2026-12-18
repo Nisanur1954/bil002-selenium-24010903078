@@ -23,11 +23,11 @@ jobs:
           java-version: '17'
           cache: maven
 
-      - name: Chrome surum kontrolu
-        run: google-chrome --version
+      - name: Firefox surum kontrolu
+        run: firefox --version
 
       - name: Selenium Cucumber testleri
-        run: mvn -B clean test -Dbrowser=chrome -Dheadless=true
+        run: mvn -B clean test -Dbrowser=firefox -Dheadless=true
 
       - name: Test raporlarini yukle
         if: always()

@@ -5,6 +5,8 @@ import org.openqa.selenium.chrome.ChromeDriver;
 import org.openqa.selenium.chrome.ChromeOptions;
 import org.openqa.selenium.edge.EdgeDriver;
 import org.openqa.selenium.edge.EdgeOptions;
+import org.openqa.selenium.firefox.FirefoxDriver;
+import org.openqa.selenium.firefox.FirefoxOptions;
 
 import java.time.Duration;
 
@@ -23,7 +25,7 @@ public final class DriverFactory {
         }
 
         String browser = System.getProperty(
-                "browser", "edge"
+                "browser", "firefox"
         ).trim().toLowerCase(java.util.Locale.ROOT);
 
         boolean headless = Boolean.parseBoolean(
@@ -49,6 +51,22 @@ public final class DriverFactory {
                 }
 
                 driver = new ChromeDriver(chromeOptions);
+
+                break;
+
+            case "firefox":
+
+                FirefoxOptions firefoxOptions = new FirefoxOptions();
+
+                if (headless) {
+                    firefoxOptions.addArguments("-headless");
+                }
+
+                driver = new FirefoxDriver(firefoxOptions);
+
+                driver.manage().window().setSize(
+                        new org.openqa.selenium.Dimension(1920, 1080)
+                );
 
                 break;
 

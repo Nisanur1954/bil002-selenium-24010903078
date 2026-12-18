@@ -69,7 +69,7 @@ Gerekirse yerel EdgeDriver yolu
 ### Headless Mod
 
 ```bash
-mvn clean test -Dbrowser=chrome -Dheadless=true
+mvn clean test -Dbrowser=firefox -Dheadless=true
 ```
 
 ## Test Raporları
@@ -90,7 +90,7 @@ klasöründe bulunmaktadır.
 ## CI/CD
 
 GitHub Actions ile testler Ubuntu ortamında,
-Java 17 ve Chrome Headless kullanılarak otomatik çalıştırılır.
+Java 17 ve Firefox Headless kullanılarak otomatik çalıştırılır.
 
 Test raporları pipeline artifact olarak saklanır.
 
